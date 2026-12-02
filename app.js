@@ -5,7 +5,12 @@
   const projects = Array.isArray(window.PROJECTS) ? window.PROJECTS : [];
   const featuredProject = window.FEATURED_PROJECT;
   const projectGrid = document.querySelector("#project-grid");
-  const emptyMessage = document.querySelector("#portfolio-empty");
+  const emptyMessage = document.createElement("p");
+  emptyMessage.id = "portfolio-empty";
+  emptyMessage.className = "portfolio-empty";
+  emptyMessage.textContent = "No hay proyectos en esta categoría por ahora.";
+  emptyMessage.hidden = true;
+  projectGrid.after(emptyMessage);
   const dialog = document.querySelector("#project-lightbox");
   const modalContent = document.querySelector("#modal-content");
   const filterButtons = [...document.querySelectorAll(".filter-button")];
